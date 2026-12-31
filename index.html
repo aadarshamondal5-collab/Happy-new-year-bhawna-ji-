@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bhawna</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fff0f5;
+            color: #d63384;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #c2185b;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #ff69b4;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Card Stack */
+        .card-stack {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin: 0 auto 50px;
+        }
+
+        .photo-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            padding: 10px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.35);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            will-change: transform;
+        }
+
+        .photo-card:active {
+            cursor: grabbing;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid #ffb6c1;
+            pointer-events: none;
+        }
+
+        .card-stack .photo-card:nth-child(1) { z-index: 3; transform: translateY(0) scale(1) rotate(0deg); }
+        .card-stack .photo-card:nth-child(2) { z-index: 2; transform: translateY(12px) scale(0.96) rotate(-2deg); }
+        .card-stack .photo-card:nth-child(3) { z-index: 1; transform: translateY(24px) scale(0.92) rotate(2deg); }
+
+        .photo-card.swiped-left {
+            transform: translateX(-120%) rotate(-15deg) !important;
+            opacity: 0;
+        }
+        .photo-card.swiped-right {
+            transform: translateX(120%) rotate(15deg) !important;
+            opacity: 0;
+        }
+
+        .card-hint {
+            text-align: center;
+            color: #ad1457;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        /* Love Letter */
+        .love-letter {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            border: 2px dashed #ffb6c1;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .love-letter p {
+            font-size: 1.2rem;
+            color: #6d4c41;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .highlight {
+            color: #e91e63;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .quote-box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.3);
+            border-top: 5px solid #ff69b4;
+            transition: 0.3s;
+        }
+
+        .quote-box:hover {
+            background: #ffe4e1;
+            transform: translateY(-5px);
+        }
+
+        .quote-box p {
+            font-size: 1.1rem;
+            color: #ad1457;
+            font-style: italic;
+        }
+
+        .balloon-section {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .balloons-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .balloon {
+            width: 100px;
+            height: 130px;
+            background: radial-gradient(circle at 30% 30%, #ff69b4, #d63384);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.3s;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            user-select: none;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            width: 2px;
+            height: 15px;
+            background: #d63384;
+        }
+
+        .balloon:hover { transform: scale(1.1); }
+        .balloon.popped { transform: scale(0); opacity: 0; pointer-events: none; }
+
+        #balloon-msg {
+            margin-top: 30px;
+            font-size: 1.3rem;
+            color: #e91e63;
+            font-weight: bold;
+            min-height: 40px;
+            transition: 0.3s;
+        }
+
+        .stamp-section {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            margin-bottom: 50px;
+            text-align: center;
+            border: 5px solid #d4af37;
+            position: relative;
+            background-image: repeating-linear-gradient(45deg, rgba(255, 182, 193, 0.1) 0px, rgba(255, 182, 193, 0.1) 10px, transparent 10px, transparent 20px);
+        }
+
+        .stamp-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #b8860b;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stamp-body {
+            font-size: 1.15rem;
+            color: #6d4c41;
+            line-height: 2;
+            text-align: left;
+            padding: 0 10px;
+            margin-bottom: 20px;
+        }
+
+        .stamp-body strong { color: #c2185b; }
+
+        .fingerprint-area {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .fingerprint-btn {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid #ff69b4;
+            background: #fff0f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+            user-select: none;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .fingerprint-btn svg {
+            width: 80px;
+            height: 80px;
+            fill: none;
+            stroke: #d63384;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: 0.3s;
+        }
+
+        .fingerprint-btn:hover { box-shadow: 0 0 30px rgba(255, 105, 180, 0.9); background: #ffe4e1; }
+        .fingerprint-btn.scanned { background: #d63384; border-color: #d4af37; box-shadow: 0 0 25px #d4af37; }
+        .fingerprint-btn.scanned svg { stroke: #fff; }
+
+        .scan-status {
+            font-size: 1.1rem;
+            color: #ad1457;
+            font-weight: 500;
+        }
+
+        .stamp-seal {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.2;
+            transform: rotate(-20deg);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #ff69b4, #ffb6c1);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-top-left-radius: 50px;
+            border-top-right-radius: 50px;
+            margin-top: 40px;
+        }
+
+        footer p { font-size: 1.1rem; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .love-letter { padding: 25px; }
+            .balloon { width: 80px; height: 105px; font-size: 0.8rem; }
+            .card-stack { width: 260px; height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Happy New Year Bhawna Meri Jaan</h1>
+        <p>Tumhare saath har pal ek nayi khushi hai...</p>
+    </header>
+
+    <div class="container">
+        
+        <h2 class="section-title">Meri Pyari Bhawna</h2>
+        <div class="card-stack" id="cardStack">
+            <div class="photo-card">
+                <img src="https://files.catbox.moe/sdriwy.png" alt="Bhawna 1">
+            </div>
+            <div class="photo-card">
+                <img src="https://files.catbox.moe/iwdblv.jpg" alt="Bhawna 2">
+            </div>
+            <div class="photo-card">
+                <img src="https://files.catbox.moe/ln6v58.jpg" alt="Bhawna 3">
+            </div>
+        </div>
+        <p class="card-hint">Card ko swipe karo aur photos dekho</p>
+
+        <!-- Yahan scroll hoga automatically -->
+        <div id="message-section">
+            <h2 class="section-title">Ek Paigham Tumhare Liye</h2>
+            <div class="love-letter">
+                <p>
+                    "Happy New Year, Bhawna! Is naye saal ki shuruaat tumhare saath karke mujhe sabse zyada khushi ho rahi hai. Tum meri zindagi ka wo hissa ho jahan sabse zyada sukoon milta hai. Tumhari hansi, tumhari baatein, tumhara gussa — sab kuch mujhe aur bhi zyada pyara karta hai tumse. Ye saal humare liye aur bhi khoobsurat ho, aur main tumhare saath aur bhi zyada pyar karna chahta hoon. Tum meri ho, meri hi rahogi, hamesha."
+                </p>
+                <p class="highlight">Tum meri hamesha ki ho, Bhawna</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Balloon Phodo</h2>
+        <div class="balloon-section">
+            <p>Har balloon par tap karo aur andar chhupa message padho.</p>
+            <div class="balloons-container">
+                <div class="balloon" onclick="popBalloon(this, 'Bhawna, tum meri sabse pyari khushi ho, aur meri har dua ka jawab.')">Tap</div>
+                <div class="balloon" onclick="popBalloon(this, 'Tumhari muskurahat meri duniya hai, jise main hamesha dekhna chahta hoon.')">Tap</div>
+                <div class="balloon" onclick="popBalloon(this, 'Main hamesha tumhara saath dunga, chahe duniya kuch bhi kahe.')">Tap</div>
+                <div class="balloon" onclick="popBalloon(this, 'Tumse pyar karta hoon, har din pehle se zyada aur gehra.')">Tap</div>
+                <div class="balloon" onclick="popBalloon(this, 'Tumhare bina meri duniya adhuri hai, tum meri poori duniya ho.')">Tap</div>
+                <div class="balloon" onclick="popBalloon(this, 'Happy New Year meri jaan, tumhare saath har saal naya ho.')">Tap</div>
+            </div>
+            <div id="balloon-msg"></div>
+        </div>
+
+        <h2 class="section-title">Wada Patra</h2>
+        <div class="stamp-section">
+            <div class="stamp-header">Wada Patra</div>
+            <div class="stamp-body">
+                <p><strong>Main,</strong> (Aapka Naam), <strong>wada karta hoon</strong> ki main apni jaan <strong>Bhawna</strong> ko <strong>zindagi bhar</strong> apne saath rakhunga. Chahe kuch bhi ho jaye, main unka haath kabhi nahi chhodunga. Unki har khushi mein unke saath rahunga, aur har mushkil mein unka sahara banunga. Tum meri aadat nahi, meri zaroorat ho.</p>
+                <p><strong>Ye wada pakka hai, dil se, hamesha ke liye.</strong></p>
+            </div>
+            
+            <div class="fingerprint-area">
+                <p class="scan-status" id="scan-status">Ungli rakh kar wada pakka karo</p>
+                <div class="fingerprint-btn" id="fingerprint-btn">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 15 C30 15 15 32 15 52 C15 72 30 88 50 88 C70 88 85 72 85 52 C85 32 70 15 50 15 Z" />
+                        <path d="M50 25 C36 25 25 37 25 52 C25 67 36 78 50 78 C64 78 75 67 75 52 C75 37 64 25 50 25 Z" />
+                        <path d="M50 35 C41 35 34 43 34 52 C34 61 41 69 50 69 C59 69 66 61 66 52 C66 43 59 35 50 35 Z" />
+                        <path d="M50 45 C45 45 42 48 42 52 C42 56 45 59 50 59 C55 59 58 56 58 52 C58 48 55 45 50 45 Z" />
+                        <line x1="50" y1="15" x2="50" y2="88" />
+                        <line x1="15" y1="52" x2="85" y2="52" />
+                    </svg>
+                </div>
+                <p class="scan-status" id="scan-result"></p>
+            </div>
+            <div class="stamp-seal">Seal</div>
+        </div>
+
+        <h2 class="section-title">Tum Kyun Khas Ho</h2>
+        <div class="quotes-grid">
+            <div class="quote-box">
+                <p>"Bhawna, tumhari muskurahat meri duniya ka sabse pyara hissa hai, jise main hamesha apne paas rakhna chahta hoon."</p>
+            </div>
+            <div class="quote-box">
+                <p>"Tumhare saath har din ek naya saal jaisa lagta hai, aur har raat ek pyara sapna."</p>
+            </div>
+            <div class="quote-box">
+                <p>"Meri zindagi mein tumhara hona meri sabse badi khushi hai, aur meri sabse pyari dua."</p>
+            </div>
+            <div class="quote-box">
+                <p>"Main har din tumse thoda aur zyada pyar karunga, aur har saal pehle se zyada."</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Bhawna ke liye, pure dil se banaya gaya.</p>
+        <p>Happy New Year 2026</p>
+    </footer>
+
+    <script>
+        function popBalloon(balloon, message) {
+            balloon.classList.add('popped');
+            const msgBox = document.getElementById('balloon-msg');
+            msgBox.textContent = message;
+        }
+
+        // ---- Swipeable Card Stack ----
+        const stack = document.getElementById('cardStack');
+        const cards = Array.from(stack.querySelectorAll('.photo-card'));
+        let currentTop = cards.length - 1;
+
+        function updateStack() {
+            cards.forEach((card, i) => {
+                if (card.classList.contains('swiped-left') || card.classList.contains('swiped-right')) return;
+                if (i === currentTop) {
+                    card.style.zIndex = 3;
+                    card.style.transform = 'translateY(0) scale(1) rotate(0deg)';
+                } else if (i === currentTop - 1) {
+                    card.style.zIndex = 2;
+                    card.style.transform = 'translateY(12px) scale(0.96) rotate(-2deg)';
+                } else if (i === currentTop - 2) {
+                    card.style.zIndex = 1;
+                    card.style.transform = 'translateY(24px) scale(0.92) rotate(2deg)';
+                }
+            });
+        }
+
+        function swipeCard(card, direction) {
+            card.classList.add(direction === 'left' ? 'swiped-left' : 'swiped-right');
+            card.style.zIndex = 0;
+            card.style.transform = direction === 'left'
+                ? 'translateX(-120%) rotate(-15deg)'
+                : 'translateX(120%) rotate(15deg)';
+            card.style.opacity = '0';
+
+            currentTop--;
+            if (currentTop < 0) {
+                // Sab cards khatam, scroll to message section
+                setTimeout(() => {
+                    document.getElementById('message-section').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 500);
+            } else {
+                setTimeout(updateStack, 100);
+            }
+        }
+
+        cards.forEach(card => {
+            let startX = 0, currentX = 0, dragging = false;
+
+            function onPointerDown(e) {
+                if (card.classList.contains('swiped-left') || card.classList.contains('swiped-right')) return;
+                dragging = true;
+                startX = e.clientX;
+                card.style.transition = 'none';
+                card.setPointerCapture(e.pointerId);
+            }
+
+            function onPointerMove(e) {
+                if (!dragging) return;
+                currentX = e.clientX - startX;
+                const rotate = currentX * 0.05;
+                card.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
+            }
+
+            function onPointerUp(e) {
+                if (!dragging) return;
+                dragging = false;
+                card.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
+
+                if (Math.abs(currentX) > 100) {
+                    if (currentX > 0) swipeCard(card, 'right');
+                    else swipeCard(card, 'left');
+                } else {
+                    updateStack();
+                }
+                currentX = 0;
+            }
+
+            card.addEventListener('pointerdown', onPointerDown);
+            card.addEventListener('pointermove', onPointerMove);
+            card.addEventListener('pointerup', onPointerUp);
+            card.addEventListener('pointercancel', onPointerUp);
+        });
+
+        updateStack();
+
+        // ---- Fingerprint long press ----
+        const fpBtn = document.getElementById('fingerprint-btn');
+        const scanStatus = document.getElementById('scan-status');
+        const scanResult = document.getElementById('scan-result');
+        let pressTimer = null;
+        let scanned = false;
+
+        function startPress(e) {
+            if (scanned) return;
+            e.preventDefault();
+            scanStatus.textContent = "Scan ho raha hai... ungli wahi rakho";
+            pressTimer = setTimeout(() => {
+                scanned = true;
+                fpBtn.classList.add('scanned');
+                scanStatus.textContent = "Wada Pakka Ho Gaya";
+                scanResult.textContent = "Ab ye wada hamesha ke liye pakka hai. Main tumse bahut pyar karta hoon, Bhawna.";
+                scanResult.style.color = "#d63384";
+                scanResult.style.fontWeight = "bold";
+                scanResult.style.fontSize = "1.3rem";
+            }, 2000);
+        }
+
+        function cancelPress() {
+            if (pressTimer) {
+                clearTimeout(pressTimer);
+                pressTimer = null;
+                if (!scanned) {
+                    scanStatus.textContent = "Ungli rakh kar wada pakka karo";
+                }
+            }
+        }
+
+        fpBtn.addEventListener('mousedown', startPress);
+        fpBtn.addEventListener('touchstart', startPress, {passive: false});
+        fpBtn.addEventListener('mouseup', cancelPress);
+        fpBtn.addEventListener('mouseleave', cancelPress);
+        fpBtn.addEventListener('touchend', cancelPress);
+        fpBtn.addEventListener('touchcancel', cancelPress);
+    </script>
+
+</body>
+</html>
